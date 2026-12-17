@@ -1,0 +1,49 @@
+{% extends "shop/base.html" %}
+
+{% block title %}{{ product.name }} — VoltForge{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <a href="{% url 'category_products' product.category.id %}" class="badge-cat">
+            {{ product.category.name }}
+        </a>
+        <h1 class="page-title">{{ product.name }}</h1>
+    </div>
+    <a href="{% url 'product_list' %}" class="btn-secondary">← Назад към каталога</a>
+</div>
+
+<div class="detail-box">
+    <div class="detail-price">{{ product.price }} €</div>
+    <p class="detail-desc">{{ product.description|default:"Няма въведено описание." }}</p>
+
+    <div class="actions-row">
+        <a href="{% url 'product_edit' product.id %}" class="btn-primary">Редактирай</a>
+        <a href="{% url 'product_delete' product.id %}" class="btn-danger">Изтрий</a>
+        <a href="{% url 'category_products' product.category.id %}" class="btn-secondary">
+            Още в „{{ product.category.name }}“
+        </a>
+    </div>
+</div>
+
+{% if related_products %}
+<h2 style="margin: 34px 0 16px; font-size: 1.25rem;">Други модели в {{ product.category.name }}</h2>
+<div class="grid-products">
+    {% for item in related_products %}
+    <article class="card">
+        <div>
+            <span class="badge-cat">{{ item.category.name }}</span>
+            <h3 class="card-title">
+                <a href="{% url 'product_detail' item.id %}">{{ item.name }}</a>
+            </h3>
+            <p class="card-desc">{{ item.description }}</p>
+        </div>
+        <div class="card-footer">
+            <span class="price">{{ item.price }} €</span>
+            <a href="{% url 'product_detail' item.id %}" class="btn-secondary">Детайли</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

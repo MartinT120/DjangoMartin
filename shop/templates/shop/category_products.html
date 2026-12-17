@@ -1,0 +1,43 @@
+{% extends "shop/base.html" %}
+
+{% block title %}{{ category.name }} — VoltForge{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Филтър по категория</span>
+        <h1 class="page-title">{{ category.name }}</h1>
+        <p class="page-subtitle">Намерени продукти: {{ products|length }}</p>
+    </div>
+    <div class="actions-row">
+        <a href="{% url 'category_list' %}" class="btn-secondary">Всички категории</a>
+        <a href="{% url 'product_list' %}" class="btn-secondary">Всички продукти</a>
+    </div>
+</div>
+
+{% if products %}
+<div class="grid-products">
+    {% for product in products %}
+    <article class="card">
+        <div>
+            <span class="badge-cat">{{ category.name }}</span>
+            <h2 class="card-title">
+                <a href="{% url 'product_detail' product.id %}">{{ product.name }}</a>
+            </h2>
+            <p class="card-desc">{{ product.description|default:"Няма описание." }}</p>
+        </div>
+
+        <div class="card-footer">
+            <span class="price">{{ product.price }} €</span>
+            <a href="{% url 'product_detail' product.id %}" class="btn-secondary">Детайли</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-box">
+    <p>В тази категория все още няма продукти.</p>
+    <a href="{% url 'product_add' %}" class="btn-primary">+ Добави продукт</a>
+</div>
+{% endif %}
+{% endblock %}

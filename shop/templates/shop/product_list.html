@@ -1,0 +1,69 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Каталог хардуер — VoltForge{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Компютърни компоненти</span>
+        <h1 class="page-title">Каталог с техника</h1>
+        <p class="page-subtitle">Избери компонент, провери цената или потърси по модел и марка.</p>
+    </div>
+    <a href="{% url 'product_add' %}" class="btn-primary">+ Нов продукт</a>
+</div>
+
+<form method="get" action="{% url 'product_list' %}" class="search-bar">
+    <input
+        type="text"
+        name="q"
+        value="{{ q }}"
+        class="search-input"
+        placeholder="Търси по име, марка или описание (напр. RTX 4080, Ryzen, DDR5, Samsung)..."
+    >
+    <button type="submit" class="btn-primary">Търси</button>
+    {% if q %}
+        <a href="{% url 'product_list' %}" class="btn-secondary">Изчисти</a>
+    {% endif %}
+</form>
+
+{% if categories %}
+<div class="chip-row">
+    {% for cat in categories %}
+        <a href="{% url 'category_products' cat.id %}" class="chip">
+            {{ cat.name }} ({{ cat.total }})
+        </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if products %}
+<div class="grid-products">
+    {% for product in products %}
+    <article class="card">
+        <div>
+            <span class="badge-cat">{{ product.category.name }}</span>
+            <h2 class="card-title">
+                <a href="{% url 'product_detail' product.id %}">{{ product.name }}</a>
+            </h2>
+            <p class="card-desc">{{ product.description|default:"Няма добавено описание за този компонент." }}</p>
+        </div>
+
+        <div class="card-footer">
+            <span class="price">{{ product.price }} €</span>
+            <a href="{% url 'product_detail' product.id %}" class="btn-secondary">Детайли</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-box">
+    {% if q %}
+        <p>Няма намерени продукти за заявката <strong>„{{ q }}“</strong>.</p>
+        <a href="{% url 'product_list' %}" class="btn-secondary">Покажи всички продукти</a>
+    {% else %}
+        <p>Все още няма добавени продукти в каталога.</p>
+        <a href="{% url 'product_add' %}" class="btn-primary">+ Добави първия продукт</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Категории — VoltForge{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Раздели</span>
+        <h1 class="page-title">Категории хардуер</h1>
+        <p class="page-subtitle">Преглед на всички категории и броя налични продукти във всяка.</p>
+    </div>
+    <a href="{% url 'product_list' %}" class="btn-secondary">Всички продукти</a>
+</div>
+
+{% if categories %}
+<div class="grid-products">
+    {% for category in categories %}
+    <article class="card">
+        <div>
+            <span class="badge-cat">Категория</span>
+            <h2 class="card-title">
+                <a href="{% url 'category_products' category.id %}">{{ category.name }}</a>
+            </h2>
+            <p class="card-desc">Разгледай всички компоненти и цени в секция „{{ category.name }}“.</p>
+        </div>
+
+        <div class="card-footer">
+            <span class="price">Продукти: {{ category.total }}</span>
+            <a href="{% url 'category_products' category.id %}" class="btn-secondary">Разгледай</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-box">
+    <p>Все още няма създадени категории.</p>
+</div>
+{% endif %}
+{% endblock %}

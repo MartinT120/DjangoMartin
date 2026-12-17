@@ -1,0 +1,29 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Изтриване на продукт — VoltForge{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Потвърждение</span>
+        <h1 class="page-title">Изтриване на продукт</h1>
+    </div>
+    <a href="{% url 'product_detail' product.id %}" class="btn-secondary">← Назад към продукта</a>
+</div>
+
+<div class="form-card">
+    <span class="badge-cat">{{ product.category.name }}</span>
+    <h2 style="margin: 12px 0 8px;">Сигурен ли си, че искаш да изтриеш „{{ product.name }}“?</h2>
+    <p style="color: var(--muted); margin: 0 0 20px;">
+        Цена: <strong style="color: var(--success);">{{ product.price }} €</strong>. Това действие ще премахне записа окончателно.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions-row">
+            <button type="submit" class="btn-danger">Да, изтрий окончателно</button>
+            <a href="{% url 'product_detail' product.id %}" class="btn-secondary">Отказ</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
